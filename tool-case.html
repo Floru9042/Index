@@ -32,9 +32,6 @@
     --ok: #2C6B46;
     --ok-soft: #CBE0D2;
     --ok-line: #8FB9A0;
-    --orange: #9A5A12;
-    --orange-soft: #F2DCB6;
-    --orange-line: #D6A860;
     --sidebar: #16202A;
 
     --titel: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
@@ -207,7 +204,11 @@
     display:flex; align-items:center; justify-content:space-between;
     gap:14px; margin-bottom:16px; flex-wrap:wrap;
   }
-  .mode-label{ display:flex; align-items:center; gap:12px; }
+  .mode-label{ display:flex; align-items:center; gap:12px; min-width:0; }
+  #rowDirekt{ flex-wrap:nowrap; align-items:flex-start; }
+  #rowDirekt .mode-label{ align-items:flex-start; }
+  #rowDirekt input[type="radio"]{ margin-top:3px; }
+  .label-zusatz{ display:block; font-size:12px; font-weight:400; color:var(--ink-soft); margin-top:3px; }
   input[type="radio"]{ accent-color: var(--akzent); width:17px; height:17px; margin:0; flex-shrink:0; }
   label{ font-weight:600; font-size:14px; }
 
@@ -246,7 +247,6 @@
     font-size:13px; font-weight:600; color: var(--ink-soft);
     margin-bottom:22px;
   }
-  .volume-hint.warn{ background: var(--warn-soft); color:#000000; }
 
   .field{ margin-bottom:0; }
   .field-row{
@@ -405,8 +405,7 @@
   }
   .einsatz-detail{ font-size:13px; color:var(--ink-soft); font-weight:600; }
 
-  .timer-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
-  @media (max-width:860px){ .timer-grid{ grid-template-columns:1fr 1fr; } }
+  .timer-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
   @media (max-width:520px){ .timer-grid{ grid-template-columns:1fr; } }
   .timer-box{
     background: var(--cream-dim);
@@ -415,7 +414,6 @@
     padding:18px 20px;
   }
   .timer-box.ok{ background: var(--ok-soft); border-color: var(--ok-line); }
-  .timer-box.over{ background: var(--orange-soft); border-color: var(--orange-line); }
   .timer-box.crit{ background: var(--warn-soft); border-color:#C29284; }
   .timer-label{
     font-family: var(--mono);
@@ -434,22 +432,6 @@
     margin-top:16px;
   }
   .timer-hint.warn{ background: var(--warn-soft); }
-
-  /* ---------- Grundsätze ---------- */
-  .rule-row{
-    display:flex; align-items:center; justify-content:space-between;
-    gap:14px; padding:14px 0; border-bottom:1px solid var(--cream-dim);
-    flex-wrap:wrap;
-  }
-  .rule-row:last-child{ border-bottom:none; }
-  .rule-text{ font-size:14px; font-weight:600; }
-  .rule-state{ font-size:12px; color:var(--ink-soft); margin-top:2px; }
-  .tag{
-    display:inline-block; font-size:11px; padding:4px 11px; border-radius:20px;
-    background: var(--akzent-soft); color:#000000; font-weight:600; white-space:nowrap;
-  }
-  .tag.warn{ background: var(--warn-soft); color:#000000; }
-  .tag.open{ background: var(--cream-dim); border:1px solid var(--line); color:#000000; }
 
   /* ---------- Buttons ---------- */
   .add-btn{
@@ -597,13 +579,8 @@
             <div class="timer-value" id="timerWaitValue">–</div>
             <div class="timer-state" id="timerWaitState"></div>
           </div>
-          <div class="timer-box" id="boxMax">
-            <div class="timer-label">Max. Einsatzzeit (Regel)</div>
-            <div class="timer-value" id="timerMaxValue">6:00</div>
-            <div class="timer-state" id="timerMaxState"></div>
-          </div>
           <div class="timer-box" id="boxEff">
-            <div class="timer-label">Max. Einsatzzeit (effektiv)</div>
+            <div class="timer-label">Max. Einsatzzeit</div>
             <div class="timer-value" id="timerEffValue">–</div>
             <div class="timer-state" id="timerEffState"></div>
           </div>
@@ -626,15 +603,15 @@
         <div class="masse-inputs">
           <div>
             <span class="sub-label">Länge</span>
-            <input type="number" id="laenge" min="0" step="0.1" placeholder="5.0" inputmode="decimal">
+            <input type="number" id="laenge" min="0" step="0.1" placeholder="3" inputmode="decimal">
           </div>
           <div>
             <span class="sub-label">Breite</span>
-            <input type="number" id="breite" min="0" step="0.1" placeholder="4.0" inputmode="decimal">
+            <input type="number" id="breite" min="0" step="0.1" placeholder="3" inputmode="decimal">
           </div>
           <div>
             <span class="sub-label">Höhe</span>
-            <input type="number" id="hoehe" min="0" step="0.1" placeholder="2.5" inputmode="decimal">
+            <input type="number" id="hoehe" min="0" step="0.1" placeholder="2.4" inputmode="decimal">
           </div>
         </div>
         <div class="field-hint" style="margin-top:-8px; margin-bottom:16px;">Dezimalstellen mit Punkt eingeben.</div>
@@ -644,9 +621,9 @@
         <div class="mode-row off" id="rowDirekt">
           <div class="mode-label">
             <input type="radio" name="modus" id="modusDirekt" value="direkt">
-            <label for="modusDirekt">Direkteingabe in m³</label>
+            <label for="modusDirekt">Direkteingabe in m³<span class="label-zusatz">(Annahme bei unbekanntem Raum 21.6 m³)</span></label>
           </div>
-          <input type="number" id="direkt" class="qty-input-small" min="0" step="0.1" placeholder="40.0" inputmode="decimal" disabled>
+          <input type="number" id="direkt" class="qty-input-small" min="0" step="0.1" value="21.6" inputmode="decimal" disabled>
         </div>
 
         <div class="volume-hint" id="volumeHint">Raumvolumen: 21.6 m³</div>
@@ -686,13 +663,6 @@
           <tbody id="tbody"></tbody>
         </table>
       </div>
-    </div>
-
-    <!-- Grundsätze -->
-    <div class="card">
-      <div class="card-title">Grundsatz Allgemein</div>
-      <p class="card-sub">Prüfung gegen die aktuell erfassten Werte.</p>
-      <div id="rules"></div>
     </div>
 
     </div><!-- /view-reizstoff -->
@@ -748,7 +718,6 @@
   var ICT50   = 40;    // mg·min/m³
   var LCT10   = 2500;  // mg·min/m³, entspricht 10 % LCT 50
   var MAX_MIN = 6;     // Grundsatz: max. 6 Minuten Einsatzzeit
-  var MIN_M3  = 40;    // Grundsatz: Raumgrösse min. 40 m³
 
   var $ = function(id){ return document.getElementById(id); };
 
@@ -794,51 +763,9 @@
     $("mittelCard").classList.add("stale");
   }
 
-  function renderRules(v, n, strictest){
-    // ok: true = eingehalten, false = beachten, null = noch nichts erfasst
-    var items = [
-      {
-        ok: n > 0 ? n <= 1 : null,
-        text: "Max. 1 Einsatzmittel pro Raum",
-        state: n > 0 ? n + " Einsatzmittel erfasst" : "Noch nichts erfasst"
-      },
-      {
-        ok: v > 0 ? v >= MIN_M3 : null,
-        text: "Raumgrösse min. 40 m³",
-        state: v > 0 ? fmt(v, 1) + " m³ erfasst" : "Noch kein Volumen erfasst"
-      },
-      {
-        ok: strictest === null ? null : strictest >= MAX_MIN,
-        text: "Max. 6 Minuten Einsatzzeit",
-        state: strictest === null
-          ? "Noch nicht berechnet"
-          : (strictest < MAX_MIN
-              ? "Grenzwert bei " + fmt(strictest, 1) + " Min — strenger als die Regel"
-              : "Grenzwert erst bei " + fmt(strictest, 1) + " Min — 6 Min gilt")
-      }
-    ];
-
-    var box = $("rules");
-    box.innerHTML = "";
-    items.forEach(function(it){
-      var cls = it.ok === null ? " open" : (it.ok ? "" : " warn");
-      var txt = it.ok === null ? "Offen" : (it.ok ? "Eingehalten" : "Beachten");
-      var row = document.createElement("div");
-      row.className = "rule-row";
-      row.innerHTML =
-        '<div>' +
-          '<div class="rule-text">' + it.text + '</div>' +
-          '<div class="rule-state">' + it.state + '</div>' +
-        '</div>' +
-        '<span class="tag' + cls + '">' + txt + '</span>';
-      box.appendChild(row);
-    });
-  }
-
   function calc(){
     var v = volume();
     var n = parseInt($("anzahl").value, 10) || 0;
-    var strictest = null;      // kleinster Grenzwert in Minuten
 
     MITTEL.forEach(function(m, i){
       var g = m.g;
@@ -854,21 +781,16 @@
       var wartezeit = ICT50 * v * 60 / masse;  // Sekunden
       var maxMin    = LCT10 * v / masse;       // Minuten, effektiver Grenzwert
 
-      if (strictest === null || maxMin < strictest) strictest = maxMin;
-
       tdW.innerHTML = '<span class="out-value">' + fmt(wartezeit, 1) + '<span class="out-unit">Sek</span></span>';
       tdM.innerHTML = '<span class="out-value out-max-wert">' + fmt(maxMin, 1) + '<span class="out-unit">Min</span></span>';
     });
 
     var hint = $("volumeHint");
     hint.textContent = v > 0
-      ? "Raumvolumen: " + fmt(v, 1) + " m³" + (v < MIN_M3 ? " — unter der Mindestgrösse von 40 m³" : "")
+      ? "Raumvolumen: " + fmt(v, 1) + " m³"
       : "Raumvolumen: noch nicht erfasst";
-    hint.classList.toggle("warn", v > 0 && v < MIN_M3);
 
     $("anzahlPill").textContent = n > 0 ? n : "–";
-
-    renderRules(v, n, strictest);
 
     $("mittelCard").classList.remove("stale");
   }
@@ -886,7 +808,7 @@
     $("laenge").value = "";
     $("breite").value = "";
     $("hoehe").value  = "";
-    $("direkt").value = "";
+    $("direkt").value = "21.6";
     $("anzahl").value = 1;
     syncMode();
     calc();
@@ -964,10 +886,8 @@
   var uhrVolumen   = 0;          // beim Start festgehaltenes Raumvolumen in m³
   var dosis        = 0;          // aufgenommene Dosis in mg·min/m³
   var letzterTick  = 0;
-  var startZeit    = 0;
   var wirkungZeit  = null;       // Zeitstempel, ab dem ICT 50 erreicht ist
   var uhrHandle    = null;
-  var restMaxGehalten = MAX_MIN * 60;
 
   function leereAnzahl(){
     anzahlJe = MITTEL.map(function(){ return 0; });
@@ -1079,25 +999,16 @@
     var effFertig = uhrGestartet && dosis >= LCT10;
     var restEff = (c > 0 && !effFertig) ? (LCT10 - dosis) / c * 60 : 0;
 
-    // Regelzeit: feste 6 Minuten ab Einsatzbeginn
-    var restMax = uhrGestartet ? Math.max(0, MAX_MIN * 60 - (jetzt - startZeit) / 1000) : MAX_MIN * 60;
-    if (!uhrLaeuft && uhrGestartet) restMax = restMaxGehalten;
-    var maxFertig = uhrGestartet && restMax <= 0;
-
     $("timerWaitValue").textContent = !uhrGestartet ? "–"
       : (waitFertig ? "+" + mmssAb((jetzt - (wirkungZeit || jetzt)) / 1000) : Math.ceil(restWait) + " Sek");
-    $("timerMaxValue").textContent = mmss(restMax);
     $("timerEffValue").textContent = uhrGestartet ? mmss(restEff) : "–";
 
     $("boxWait").classList.toggle("ok",  waitFertig);
-    $("boxMax").classList.toggle("over", maxFertig);
     $("boxEff").classList.toggle("crit", effFertig);
 
     var zustand = uhrLaeuft ? "läuft" : "angehalten";
     $("timerWaitState").textContent = !uhrGestartet ? ""
       : (waitFertig ? (uhrLaeuft ? "Wirkung erreicht — seit" : "Wirkung erreicht — angehalten") : zustand);
-    $("timerMaxState").textContent = !uhrGestartet ? ""
-      : (maxFertig ? "6 Minuten abgelaufen" : zustand);
     $("timerEffState").textContent = !uhrGestartet ? ""
       : (effFertig ? "Grenzwert erreicht" : zustand);
   }
@@ -1128,7 +1039,6 @@
 
     if (uhrGestartet){                       // fortsetzen
       letzterTick = Date.now();
-      startZeit = Date.now() - (MAX_MIN * 60 - restMaxGehalten) * 1000;
       uhrLaeuft = true;
       setzeStartLabel();
       fuelleTimerAuswahl();
@@ -1150,14 +1060,11 @@
     anzahlJe[gewaehlt] = 1;
     dosis = 0;
     wirkungZeit = null;
-    startZeit = Date.now();
-    letzterTick = startZeit;
-    restMaxGehalten = MAX_MIN * 60;
+    letzterTick = Date.now();
     uhrLaeuft = true;
     uhrGestartet = true;
 
     $("boxWait").classList.remove("ok");
-    $("boxMax").classList.remove("over");
     $("boxEff").classList.remove("crit");
     setzeStartLabel();
     fuelleTimerAuswahl();
@@ -1181,7 +1088,6 @@
 
   function stoppeUhr(){
     dosisFortschreiben();
-    if (uhrLaeuft) restMaxGehalten = Math.max(0, MAX_MIN * 60 - (Date.now() - startZeit) / 1000);
     uhrLaeuft = false;
     if (uhrHandle){ window.clearInterval(uhrHandle); uhrHandle = null; }
     setzeStartLabel();
@@ -1196,9 +1102,7 @@
     uhrVolumen = 0;
     dosis = 0;
     wirkungZeit = null;
-    restMaxGehalten = MAX_MIN * 60;
     $("boxWait").classList.remove("ok");
-    $("boxMax").classList.remove("over");
     $("boxEff").classList.remove("crit");
     setzeStartLabel();
     fuelleTimerAuswahl();
